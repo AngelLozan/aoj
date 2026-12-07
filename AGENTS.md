@@ -11,7 +11,7 @@ Read this before changing assets or writing deploy steps.
   `public/` (`RAILS_SERVE_STATIC_FILES` is not set). A file in `public/` returns 404 in production even though it
   works locally. (PR #83 put the Tezos image in `public/assets/` and it 404'd.)
 - JavaScript (webpack, `app/javascript`) cannot import images. Pass the URL from the ERB view with `asset_path` as a
-  Stimulus value, e.g. `data-nfts-tezos-image-value="<%= asset_path('NFT/LoveOfCommunity.jpeg') %>"`, and read
+  Stimulus value, e.g. `data-nfts-tezos-image-value="<%= asset_path('NFT/LoveOfCommunity.jpg') %>"`, and read
   `this.tezosImageValue` in the controller.
 - Size images for the web: about 1600 px wide JPEG, under 1 MB. Never commit multi-MB originals (the 68 MB PNG in
   PR #83 is now in git history forever).
