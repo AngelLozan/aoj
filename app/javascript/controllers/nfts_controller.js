@@ -7,6 +7,8 @@ import tezMetadata from "../../assets/tezMetadata.json";
 // Connects to data-controller="nfts"
 export default class extends Controller {
   static targets = ["loader", "image", "cards", "message"];
+  // Image path from the view (asset_path), so Sprockets fingerprints it and it is served on the droplet.
+  static values = { tezosImage: String };
 
   web3;
 
@@ -369,7 +371,7 @@ export default class extends Controller {
       description: data.description,
       // price: calculatedPrice,
       price: price,
-      image: data.image,
+      image: this.tezosImageValue || data.image,
       owner: formatOwner,
     }
 
