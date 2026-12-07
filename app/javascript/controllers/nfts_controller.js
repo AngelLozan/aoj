@@ -373,7 +373,7 @@ export default class extends Controller {
       description: data.description,
       // price: calculatedPrice,
       price: price,
-      image: this.tezosImageValue,
+      image: this.tezosImageValue || data.image,
       owner: formatOwner,
     }
 
