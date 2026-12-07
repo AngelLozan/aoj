@@ -7,6 +7,8 @@ import tezMetadata from "../../assets/tezMetadata.json";
 // Connects to data-controller="nfts"
 export default class extends Controller {
   static targets = ["loader", "image", "cards", "message"];
+  // Image path from the view (asset_path): the painting is served by the app itself, never from IPFS.
+  static values = { tezosImage: String };
 
   web3;
 
@@ -302,7 +304,8 @@ export default class extends Controller {
     try {
       let maticPrice = await this.getMaticPrice();
 
-      metadata.forEach(async (nft) => {
+      // Wait for every card (forEach(async) returned before any Polygon card was added, so only Tezos showed).
+      await Promise.all(metadata.map(async (nft) => {
         const tokenId = nft.token_id;
         let owner = localStorage.getItem(`owner${tokenId}`);
 
@@ -316,7 +319,8 @@ export default class extends Controller {
           }
         }
         console.log("OWNER >>> ", owner);
-        let formatOwner = owner.replace(reg, "$1****$2");
+        // ownerOf can fail (RPC error, rate limit); show the card anyway instead of throwing on null.
+        let formatOwner = owner ? owner.replace(reg, "$1****$2") : "unknown";
 
         let price = nft.attributes[4].value;
         let formattedPrice = price.replace("$", "");
@@ -339,7 +343,7 @@ export default class extends Controller {
           console.log("Error fetching or parsing data for tokenId: ", error);
         }
 
-      });
+      }));
       const tezosObj = await this.setTezosMetadata();
       objectArr.push(tezosObj);
       console.log("OBJECT ARRAY: ", objectArr);
@@ -369,7 +373,7 @@ export default class extends Controller {
       description: data.description,
       // price: calculatedPrice,
       price: price,
-      image: data.image,
+      image: this.tezosImageValue || data.image,
       owner: formatOwner,
     }
 
