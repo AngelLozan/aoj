@@ -40,7 +40,16 @@ gem "redis", "~> 4.0"
 gem "tzinfo-data", platforms: %i[ mingw mswin x64_mingw jruby ]
 
 # Reduces boot times through caching; required in config/boot.rb
-gem "bootsnap", require: false
+gem "bootsnap", ">= 1.27.1", require: false
+
+# Security pins: minimum versions that clear open advisories
+# (rubysec + GitHub Advisory Database, see bbbot/bump-security-advisories)
+gem "crass", ">= 1.0.10"
+gem "action_text-trix", ">= 2.1.20"
+gem "addressable", ">= 2.10.0"
+gem "psych", ">= 5.5.4"
+gem "rdoc", ">= 8.2.0"
+gem "rubyzip", ">= 3.9.0"
 
 # Use Sass to process CSS
 gem "sassc-rails"
@@ -48,7 +57,7 @@ gem "sassc-rails"
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
-gem "devise"
+gem "devise", ">= 5.0.4"
 gem "autoprefixer-rails"
 gem "font-awesome-sass", "~> 6.1"
 gem "simple_form", github: "heartcombo/simple_form"
